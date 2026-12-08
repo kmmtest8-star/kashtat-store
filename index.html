@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f0">
+  <meta name="description" content="تسوّق مستلزمات التخييم والرحلات من كشتات. تجهيزات مختارة لطلعات أجمل في قطر.">
+  <title>كشتات | مستلزمات البر والرحلات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #252a25;
+      --muted: #788078;
+      --line: #e8e8e1;
+      --paper: #fff;
+      --canvas: #f7f5f0;
+      --forest: #355b48;
+      --forest-dark: #294838;
+      --sand: #d7a64b;
+      --sand-light: #f2e7d0;
+      --radius: 18px;
+      font-family: "IBM Plex Sans Arabic", Tahoma, sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--canvas); }
+    button, input, select { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1200px, calc(100% - 48px)); margin-inline: auto; }
+
+    .announcement {
+      padding: 8px 16px;
+      color: #fff;
+      background: var(--forest-dark);
+      text-align: center;
+      font-size: 13px;
+    }
+    .announcement strong { color: #f1cf82; font-weight: 600; }
+    .masthead { background: var(--paper); }
+    .topbar {
+      min-height: 92px;
+      display: grid;
+      grid-template-columns: 220px minmax(240px, 1fr) 220px;
+      align-items: center;
+      gap: 32px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; width: max-content; }
+    .brand-mark {
+      width: 52px; height: 52px; display: grid; place-items: center;
+      color: #fff; background: var(--forest); border-radius: 50% 50% 46% 46%;
+    }
+    .brand-mark svg { width: 34px; height: 34px; }
+    .brand-name { display: grid; line-height: 1.15; }
+    .brand-name strong { font-size: 22px; letter-spacing: -.5px; }
+    .brand-name span { margin-top: 5px; color: var(--muted); font-size: 11px; }
+
+    .search { position: relative; }
+    .search input {
+      width: 100%; height: 46px; padding: 0 46px 0 18px;
+      border: 1px solid var(--line); border-radius: 24px;
+      outline: 0; background: #f8f8f5; color: var(--ink);
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .search input:focus { border-color: #9bad9e; box-shadow: 0 0 0 3px #355b4818; }
+    .search svg { position: absolute; right: 16px; top: 13px; width: 20px; color: var(--muted); }
+    .header-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+    .icon-button {
+      position: relative; width: 42px; height: 42px; padding: 0;
+      display: grid; place-items: center; border: 0; border-radius: 50%;
+      background: transparent; cursor: pointer;
+    }
+    .icon-button:hover { background: var(--canvas); }
+    .icon-button svg { width: 21px; height: 21px; }
+    .cart-trigger { width: 48px; height: 48px; color: #fff; background: var(--forest); }
+    .cart-trigger:hover { background: var(--forest-dark); }
+    .cart-count {
+      position: absolute; top: -2px; left: -2px; min-width: 19px; height: 19px;
+      display: grid; place-items: center; padding-inline: 4px; border: 2px solid #fff;
+      border-radius: 12px; color: #fff; background: #bd694e; font-size: 10px;
+    }
+    .nav { border-top: 1px solid #f1f0eb; }
+    .nav-inner { display: flex; align-items: center; gap: 30px; min-height: 48px; overflow-x: auto; }
+    .nav a, .nav button {
+      flex: 0 0 auto; padding: 0; border: 0; background: none;
+      color: #4a514b; font-size: 14px; cursor: pointer;
+    }
+    .nav a:hover, .nav button:hover, .nav .active { color: var(--forest); }
+    .nav .active { font-weight: 700; }
+
+    .hero {
+      position: relative; min-height: 270px; margin-top: 26px; padding: 40px 48px;
+      display: flex; align-items: center; overflow: hidden; border-radius: 24px;
+      color: #fff; background: #31483b;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(270deg, rgba(20,37,29,.94) 0%, rgba(32,53,40,.78) 44%, rgba(32,53,40,.08) 100%),
+        url("images/camp-hero.jpg") center 48% / cover;
+    }
+    .hero-content { position: relative; max-width: 540px; }
+    .eyebrow { margin: 0 0 10px; color: #e6c77e; font-size: 13px; font-weight: 600; }
+    .hero h1 { margin: 0; font-size: clamp(29px, 4vw, 43px); line-height: 1.35; }
+    .hero p { margin: 9px 0 21px; color: #e2e8e2; font-size: 15px; }
+    .primary-link {
+      min-height: 43px; padding: 0 20px; display: inline-flex; align-items: center; justify-content: center;
+      border: 0; border-radius: 24px; color: var(--ink); background: #ecc66f; font-weight: 600; cursor: pointer;
+    }
+    .primary-link:hover { background: #f3d48f; }
+
+    .benefits {
+      margin: 18px 0 30px; padding: 16px 21px; display: grid;
+      grid-template-columns: repeat(3, 1fr); gap: 14px;
+      border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper);
+    }
+    .benefit { display: flex; align-items: center; justify-content: center; gap: 12px; }
+    .benefit + .benefit { border-right: 1px solid var(--line); }
+    .benefit-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; color: var(--forest); background: #eef3ed; }
+    .benefit-icon svg { width: 19px; height: 19px; }
+    .benefit strong { display: block; font-size: 13px; }
+    .benefit span { color: var(--muted); font-size: 11px; }
+
+    .breadcrumb { margin: 0 0 13px; color: var(--muted); font-size: 12px; }
+    .breadcrumb span { margin-inline: 7px; color: #a7aaa3; }
+    .catalog { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 24px; align-items: start; padding-bottom: 60px; }
+    .sidebar { display: grid; gap: 16px; }
+    .side-card { padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+    .side-card h2 { margin: 0 0 14px; font-size: 16px; }
+    .category-list { display: grid; }
+    .category-list button {
+      min-height: 41px; padding: 0; display: flex; align-items: center; justify-content: space-between;
+      border: 0; border-top: 1px solid #f0f0eb; background: none; color: #59615a;
+      text-align: right; font-size: 13px; cursor: pointer;
+    }
+    .category-list button:hover, .category-list button.selected { color: var(--forest); font-weight: 600; }
+    .category-list small { color: #a0a59e; font-size: 11px; }
+    .promo-card { padding: 20px; border-radius: var(--radius); color: #fff; background: var(--forest); }
+    .promo-card span { color: #e8ce91; font-size: 12px; }
+    .promo-card strong { display: block; margin: 7px 0; font-size: 18px; }
+    .promo-card p { margin: 0; color: #e2e9e3; font-size: 12px; line-height: 1.7; }
+
+    .catalog-main { min-width: 0; }
+    .catalog-heading { display: flex; align-items: end; justify-content: space-between; gap: 15px; margin: 0 0 17px; }
+    .catalog-heading h2 { margin: 0 0 4px; font-size: 24px; }
+    .catalog-heading p { margin: 0; color: var(--muted); font-size: 13px; }
+    .product-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .toolbar {
+      min-height: 55px; margin-bottom: 17px; padding: 9px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      border: 1px solid var(--line); border-radius: 13px; background: var(--paper);
+    }
+    .toolbar-group { display: flex; align-items: center; gap: 9px; }
+    .toolbar-label { color: var(--muted); font-size: 12px; }
+    .toolbar select {
+      height: 34px; padding: 0 10px; border: 1px solid var(--line); border-radius: 9px;
+      outline: 0; color: #4e554e; background: #fff; font-size: 12px;
+    }
+    .view-controls { display: flex; gap: 4px; }
+    .view-button { width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 8px; background: transparent; color: #929991; cursor: pointer; }
+    .view-button.active { color: var(--forest); background: #edf2ed; }
+    .view-button svg { width: 18px; height: 18px; }
+
+    .products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+    .product-card {
+      min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 15px;
+      background: var(--paper); transition: transform .18s, box-shadow .18s;
+    }
+    .product-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px #28372b12; }
+    .product-image { position: relative; height: 185px; overflow: hidden; background: #eeeee8; }
+    .product-image img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .3s; }
+    .product-card:hover .product-image img { transform: scale(1.035); }
+    .badge { position: absolute; top: 11px; right: 11px; padding: 4px 9px; border-radius: 12px; color: #fff; background: var(--forest); font-size: 10px; }
+    .badge.sale { right: auto; left: 11px; color: #884a35; background: #f6e4d7; }
+    .favorite {
+      position: absolute; left: 10px; bottom: 10px; width: 34px; height: 34px; display: grid; place-items: center;
+      border: 0; border-radius: 50%; color: #636b63; background: #ffffffed; cursor: pointer;
+    }
+    .favorite svg { width: 17px; height: 17px; }
+    .favorite[aria-pressed="true"] { color: #c25f55; }
+    .favorite[aria-pressed="true"] svg { fill: currentColor; }
+    .product-info { padding: 13px; }
+    .product-category { color: #8a9289; font-size: 10px; }
+    .product-info h3 { min-height: 43px; margin: 5px 0 8px; font-size: 14px; line-height: 1.55; }
+    .rating { display: flex; align-items: center; gap: 5px; color: #b48634; font-size: 11px; }
+    .rating span { color: #9a9f98; }
+    .product-bottom { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .price { color: var(--forest); font-size: 16px; font-weight: 700; white-space: nowrap; }
+    .price del { margin-right: 4px; color: #a1a59f; font-size: 11px; font-weight: 400; }
+    .add-button {
+      min-height: 35px; padding: 0 11px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: 0; border-radius: 20px; color: #fff; background: var(--forest); font-size: 11px; cursor: pointer;
+    }
+    .add-button:hover { background: var(--forest-dark); }
+    .add-button svg { width: 15px; height: 15px; }
+    .products.list { grid-template-columns: 1fr; }
+    .products.list .product-card { display: grid; grid-template-columns: 210px 1fr; }
+    .products.list .product-image { height: 100%; min-height: 180px; }
+    .products.list .product-info { padding: 18px; }
+
+    .empty-state { grid-column: 1 / -1; padding: 45px 20px; border: 1px dashed #d4d8d0; border-radius: 15px; color: var(--muted); text-align: center; }
+    .footer { padding: 35px 0; color: #e3e8e2; background: #263d31; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-brand { color: #fff; font-size: 19px; font-weight: 700; }
+    .footer p { margin: 5px 0 0; color: #c0cbc0; font-size: 12px; }
+    .footer-note { color: #c0cbc0; font-size: 12px; }
+    .company-contact { display: grid; gap: 5px; color: #c0cbc0; font-size: 12px; }
+    .company-contact a { text-decoration: underline; text-underline-offset: 2px; }
+    .toast {
+      position: fixed; z-index: 20; left: 24px; bottom: 24px; max-width: min(360px, calc(100% - 32px));
+      padding: 13px 18px; border-radius: 12px; color: #fff; background: #263d31;
+      box-shadow: 0 12px 30px #17251d30; opacity: 0; transform: translateY(12px); pointer-events: none;
+      transition: .2s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .mobile-filter { display: none; }
+
+    @media (max-width: 900px) {
+      .wrap { width: min(100% - 32px, 720px); }
+      .topbar { grid-template-columns: 1fr auto; gap: 13px; padding-block: 14px; }
+      .brand-name span { display: none; }
+      .search { grid-column: 1 / -1; grid-row: 2; }
+      .header-actions { grid-column: 2; grid-row: 1; }
+      .nav-inner { gap: 22px; }
+      .hero { min-height: 245px; padding: 32px; }
+      .catalog { grid-template-columns: 190px minmax(0, 1fr); gap: 16px; }
+      .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .product-image { height: 175px; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: calc(100% - 28px); }
+      .announcement { font-size: 11px; }
+      .topbar { min-height: auto; }
+      .brand-mark { width: 44px; height: 44px; }
+      .brand-name strong { font-size: 19px; }
+      .header-actions { gap: 2px; }
+      .icon-button { width: 37px; height: 37px; }
+      .cart-trigger { width: 43px; height: 43px; }
+      .nav-inner { min-height: 43px; gap: 19px; }
+      .nav a, .nav button { font-size: 12px; }
+      .hero { min-height: 230px; margin-top: 15px; padding: 24px 21px; border-radius: 18px; }
+      .hero::before { background-position: 45% center; }
+      .hero h1 { max-width: 330px; font-size: 30px; }
+      .hero p { max-width: 300px; font-size: 13px; }
+      .benefits { margin: 12px 0 22px; padding: 13px 9px; gap: 5px; }
+      .benefit { flex-direction: column; gap: 5px; text-align: center; }
+      .benefit + .benefit { border-right: 1px solid var(--line); }
+      .benefit-icon { width: 32px; height: 32px; }
+      .benefit-icon svg { width: 16px; }
+      .benefit strong { font-size: 10px; }
+      .benefit span { font-size: 9px; }
+      .breadcrumb { font-size: 11px; }
+      .catalog { display: block; padding-bottom: 35px; }
+      .sidebar { display: none; }
+      .sidebar.open { display: grid; margin-bottom: 15px; }
+      .mobile-filter { display: inline-flex; min-height: 34px; padding: 0 11px; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--forest); font-size: 11px; cursor: pointer; }
+      .catalog-heading { align-items: center; }
+      .catalog-heading h2 { font-size: 21px; }
+      .catalog-heading p { font-size: 11px; }
+      .toolbar { min-height: 49px; padding: 7px; gap: 5px; }
+      .toolbar-label { display: none; }
+      .toolbar select { max-width: 130px; height: 32px; font-size: 11px; }
+      .view-button { width: 31px; height: 32px; }
+      .products { gap: 10px; }
+      .product-image { height: 135px; }
+      .product-info { padding: 10px; }
+      .product-info h3 { min-height: 44px; font-size: 12px; }
+      .product-bottom { align-items: flex-start; flex-direction: column; }
+      .price { font-size: 14px; }
+      .add-button { width: 100%; min-height: 32px; }
+      .badge { top: 7px; right: 7px; padding: 3px 7px; font-size: 9px; }
+      .badge.sale { left: 7px; }
+      .favorite { left: 7px; bottom: 7px; width: 29px; height: 29px; }
+      .products.list .product-card { grid-template-columns: 115px 1fr; }
+      .products.list .product-image { min-height: 160px; }
+      .products.list .product-info { padding: 10px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">تجهيزات رحلتك في مكان واحد <strong>— توصيل لجميع مناطق قطر</strong></div>
+  <header class="masthead">
+    <div class="wrap topbar">
+      <a class="brand" href="#" aria-label="كشتات - الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M5 29 15.5 15l5.2 7.1 3.8-4.8L35 31H6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M25.5 9.5a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" fill="#ecc66f"/>
+            <path d="M9 33h22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name"><strong>كشتات</strong><span>رفيق دربك للبر والرحلات</span></span>
+      </a>
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+        <input id="searchInput" type="search" placeholder="ابحث عن خيمة، موقد، أو مستلزمات الرحلات" aria-label="ابحث عن المنتجات">
+      </label>
+      <div class="header-actions">
+        <button class="icon-button" id="accountButton" aria-label="حسابي" title="حسابي">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-3.5 3.2-5.5 7-5.5s6.5 2 7 5.5"/></svg>
+        </button>
+        <button class="icon-button" id="favoritesButton" aria-label="المفضلة" title="المفضلة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 8.8c0 4.2-8.5 10-8.5 10s-8.5-5.8-8.5-10a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2Z"/></svg>
+        </button>
+        <button class="icon-button cart-trigger" id="cartButton" aria-label="السلة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.5L21 8H6"/><circle cx="10" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+    <nav class="nav" aria-label="التصنيفات">
+      <div class="wrap nav-inner">
+        <a class="active" href="#products" data-category="all">كل المنتجات</a>
+        <a href="#products" data-category="tents">الخيام والجلسات</a>
+        <a href="#products" data-category="cooking">الطبخ والقهوة</a>
+        <a href="#products" data-category="seating">الكراسي والطاولات</a>
+        <a href="#products" data-category="lighting">الإضاءة والطاقة</a>
+        <a href="#products" data-category="accessories">مستلزمات الرحلات</a>
+        <a href="#products" data-category="sale">العروض</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-label="مستلزمات الرحلات">
+      <div class="hero-content">
+        <p class="eyebrow">موسم البر بدأ.. جهّز طلعتك</p>
+        <h1>كل اللي تحتاجه لرحلة<br>ما تنساها</h1>
+        <p>اختيارات عملية للبر والتخييم، من أول جلسة القهوة إلى نجوم آخر الليل.</p>
+        <a class="primary-link" href="#products">اكتشف مستلزمات الرحلات</a>
+      </div>
+    </section>
+
+    <section class="benefits" aria-label="مزايا التسوق">
+      <div class="benefit">
+        <span class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7h11v11H3zM14 11h4l3 3v4h-7z"/><circle cx="7.5" cy="19" r="1.7"/><circle cx="17.5" cy="19" r="1.7"/></svg></span>
+        <div><strong>توصيل داخل قطر</strong><span>لباب بيتك بكل سهولة</span></div>
+      </div>
+      <div class="benefit">
+        <span class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3 19 6v5c0 4.4-2.8 7.8-7 10-4.2-2.2-7-5.6-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <div><strong>منتجات مختارة</strong><span>جودة تناسب أجواء البر</span></div>
+      </div>
+      <div class="benefit">
+        <span class="benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0v5h-4v-5h4M4 13v5h4v-5H4Z"/><path d="M8 20h5"/></svg></span>
+        <div><strong>نحن في خدمتك</strong><span>نساعدك تختار الأنسب</span></div>
+      </div>
+    </section>
+
+    <div class="breadcrumb">الرئيسية <span>/</span> مستلزمات التخييم والرحلات</div>
+    <section class="catalog" id="products">
+      <aside class="sidebar" id="sidebar">
+        <div class="side-card">
+          <h2>تسوّق حسب الفئة</h2>
+          <div class="category-list">
+            <button class="selected" data-category="all">كل المنتجات <small>١٢</small></button>
+            <button data-category="tents">الخيام والجلسات <small>٣</small></button>
+            <button data-category="cooking">الطبخ والقهوة <small>٣</small></button>
+            <button data-category="seating">الكراسي والطاولات <small>٢</small></button>
+            <button data-category="lighting">الإضاءة والطاقة <small>٢</small></button>
+            <button data-category="accessories">مستلزمات الرحلات <small>٢</small></button>
+          </div>
+        </div>
+        <div class="promo-card">
+          <span>اختيارات الموسم</span>
+          <strong>طلعتك تستاهل</strong>
+          <p>اكتشف تجهيزات تجمع بين الراحة والعملية، وين ما كانت وجهتك.</p>
+        </div>
+      </aside>
+
+      <div class="catalog-main">
+        <div class="catalog-heading">
+          <div>
+            <h2>مستلزمات التخييم والرحلات</h2>
+            <p>أدوات عملية تخلي كل طلعة أحلى</p>
+          </div>
+          <span class="product-count" id="productCount">١٢ منتج</span>
+          <button class="mobile-filter" id="filterToggle" aria-expanded="false">الفئات والتصفية</button>
+        </div>
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <span class="toolbar-label">ترتيب حسب</span>
+            <select id="sortSelect" aria-label="ترتيب المنتجات">
+              <option value="featured">الأكثر تميزًا</option>
+              <option value="price-low">السعر: الأقل أولًا</option>
+              <option value="price-high">السعر: الأعلى أولًا</option>
+              <option value="name">الاسم</option>
+            </select>
+          </div>
+          <div class="toolbar-group">
+            <span class="toolbar-label">عرض</span>
+            <select id="limitSelect" aria-label="عدد المنتجات">
+              <option value="all">الكل</option>
+              <option value="6">٦ منتجات</option>
+            </select>
+            <div class="view-controls" aria-label="طريقة عرض المنتجات">
+              <button class="view-button active" id="gridView" aria-label="عرض شبكي" title="عرض شبكي">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="2.5" width="6" height="6"/><rect x="11.5" y="2.5" width="6" height="6"/><rect x="2.5" y="11.5" width="6" height="6"/><rect x="11.5" y="11.5" width="6" height="6"/></svg>
+              </button>
+              <button class="view-button" id="listView" aria-label="عرض قائمة" title="عرض قائمة">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7.5 4h10M7.5 10h10M7.5 16h10"/><circle cx="3.5" cy="4" r=".7" fill="currentColor"/><circle cx="3.5" cy="10" r=".7" fill="currentColor"/><circle cx="3.5" cy="16" r=".7" fill="currentColor"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="products" id="productGrid" aria-live="polite">
+          <article class="product-card" data-category="tents" data-name="خيمة رحلات عائلية واسعة" data-price="690" data-featured="1">
+            <div class="product-image">
+              <img src="images/tent-feature.jpg" alt="خيمة تخييم حديثة وسط الطبيعة" loading="lazy">
+              <span class="badge">الأكثر طلبًا</span>
+              <button class="favorite" aria-label="أضف خيمة الرحلات للمفضلة" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.5 8.8c0 4.2-8.5 10-8.5 10s-8.5-5.8-8.5-10a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2Z"/></svg></button>
+            </div>
+            <div class="product-info"><span class="product-category">الخيام والجلسات</span><h3>خيمة رحلات عائلية واسعة وسهلة التركيب</h3><div class="rating">★★★★★ <span>(١٨ تقييم)</span></div><div class="product-bottom"><span class="price">QAR 690</span><button class="add-button" data-product="خيمة رحلات عائلية واسعة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.5L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>أضف للسلة</button></div></div>
+          </article>
+
+          <article class="product-card" data-category="cooking" data-name="دلة قهوة عربية تقليدية" data-price="245" data-featured="2">
+            <div class="product-image">
+              <img src="images/arabic-dallah.jpg" alt="دلة قهوة عربية مع التمر" loading="lazy">
+              <span class="badge sale">سعر مميز</span>
+              <button class="favorite" aria-label="أضف دلة القهوة للمفضلة" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.5 8.8c0 4.2-8.5 10-8.5 10s-8.5-5.8-8.5-10a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2Z"/></svg></button>
+            </div>
+            <div class="product-info"><span class="product-category">الطبخ والقهوة</span><h3>دلة قهوة عربية تقليدية للضيافة</h3><div class="rating">★★★★★ <span>(١٢ تقييم)</span></div><div class="product-bottom"><span class="price">QAR 245 <del>290</del></span><button class="add-button" data-product="دلة قهوة عربية تقليدية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.5L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>أضف للسلة</button></div></div>
+          </article>
+
+          <article class="product-card" data-category="seating" data-name="كرسي رحلات قابل للطي" data-price="175" data-featured="3">
+            <div class="product-image">
+              <img src="images/camping-chair.jpg" alt="كرسي تخييم قابل للطي" loading="lazy">
+              <button class="favorite" aria-label="أضف كرسي الرحلات للمفضلة" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.5 8.8c0 4.2-8.5 10-8.5 10s-8.5-5.8-8.5-10a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2Z"/></svg></button>
+            </div>
+            <div class="product-info"><span class="product-category">الكراسي والطاولات</span><h3>كرسي رحلات مريح وقابل للطي والحمل</h3><div class="rating">★★★★☆ <span>(٩ تقييمات)</span></div><div class="product-bottom"><span class="price">QAR 175</span><button class="add-button" data-product="كرسي رحلات قابل للطي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.5L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>أضف للسلة</button></div></div>
+          </article>
+
+          <article class="product-card" data-category="cooking" data-name="موقد غاز رحلات صغير" data-price="129" data-featured="4">
+            <div class="product-image">
+              <img src="images/camping-stove.jpg" alt="موقد غاز صغير مستخدم في رحلة تخييم" loading="lazy">
+              <span class="badge">عملي للرحلات</span>
+              <button class="favorite" aria-label="أضف موقد الغاز للمفضلة" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.5 8.8c0 4.2-8.5 10-8.5 10s-8.5-5.8-8.5-10a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2Z"/></svg></button>
+            </div>
+            <div class="product-info"><span class="product-category">الطبخ والقهوة</span><h3>موقد غاز صغير للطبخ والقهوة في البر</h3><div class="rating">★★★★★ <span>(٧ تقييمات)</span></div><div class="product-bottom"><span class="price">QAR 129</span><button class="add-button" data-product="موقد غاز رحلات صغير"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.5L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>أضف للسلة</button></div></div>
+          </article>
+
+          <article class="product-card" data-category="lighting" data-name="فانوس تخييم قابل للشحن" data-price="98" data-featured="5">
+            <div class="product-image">
+              <img src="images/led-lantern.jpg" alt="فانوس تخييم LED محمول" loading="lazy">
+              <button class="favorite" aria-label="أضف الفانوس للمفضلة" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.5 8.8c0 4.2-8.5 10-8.5 10s-8.5-5.8-8.5-10a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2Z"/></svg></button>
+            </div>
+            <div class="product-info"><span class="product-category">الإضاءة والطاقة</span><h3>فانوس تخييم قابل للشحن بإضاءة مريحة</h3><div class="rating">★★★★☆ <span>(٦ تقييمات)</span></div><div class="product-bottom"><span class="price">QAR 98</span><button class="add-button" data-product="فانوس تخييم قابل للشحن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.5L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>أضف للسلة</button></div></div>
+          </article>
+
+          <article class="product-card" data-category="tents" data-name="خيمة رحلات مقاومة للمطر والبرد" data-price="320" data-featured="6">
+            <div class="product-image">
+              <img src="images/tent-tarp.jpg" alt="خيمة تخييم عند الغروب" loading="lazy">
+              <span class="badge sale">توفير ١٥٪</span>
+              <button class="favorite" aria-label="أضف الخيمة للمفضلة" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.5 8.8c0 4.2-8.5 10-8.5 10s-8.5-5.8-8.5-10a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2Z"/></svg></button>
+            </div>
+            <div class="product-info"><span class="product-category">الخيام والجلسات</span><h3>خيمة رحلات متينة للأجواء الخارجية</h3><div class="rating">★★★★★ <span>(١١ تقييمًا)</span></div><div class="product-bottom"><span class="price">QAR 320 <del>375</del></span><button class="add-button" data-product="خيمة رحلات مقاومة للمطر والبرد"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.5L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>أضف للسلة</button></div></div>
+          </article>
+
+          <article class="product-card" data-category="seating" data-name="طاولة رحلات ألمنيوم" data-price="149" data-featured="7">
+            <div class="product-image">
+              <img src="images/camping-table.jpg" alt="طاولة تخييم قابلة للطي مع مستلزمات الرحلة" loading="lazy">
+              <button class="favorite" aria-label="أضف الطاولة للمفضلة" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.5 8.8c0 4.2-8.5 10-8.5 10s-8.5-5.8-8.5-10a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2Z"/></svg></button>
+            </div>
+            <div class="product-info"><span class="product-category">الكراسي والطاولات</span><h3>طاولة رحلات خفيفة من الألمنيوم</h3><div class="rating">★★★★☆ <span>(٥ تقييمات)</span></div><div class="product-bottom"><span class="price">QAR 149</span><button class="add-button" data-product="طاولة رحلات ألمنيوم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.5L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>أضف للسلة</button></div></div>
+          </article>
+
+          <article class="product-card" data-category="accessories" data-name="حافظة ماء حرارية" data-price="75" data-featured="8">
+            <div class="product-image">
+              <img src="images/thermos-bottle.jpg" alt="قارورة ماء حرارية قابلة لإعادة الاستخدام" loading="lazy">
+              <button class="favorite" aria-label="أضف حافظة الماء للمفضلة" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.5 8.8c0 4.2-8.5 10-8.5 10s-8.5-5.8-8.5-10a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2Z"/></svg></button>
+            </div>
+            <div class="product-info"><span class="product-category">مستلزمات الرحلات</span><h3>حافظة ماء حرارية مناسبة للمشاوير الطويلة</h3><div class="rating">★★★★★ <span>(١٤ تقييمًا)</span></div><div class="product-bottom"><span class="price">QAR 75</span><button class="add-button" data-product="حافظة ماء حرارية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.5L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>أضف للسلة</button></div></div>
+          </article>
+
+          <article class="product-card" data-category="cooking" data-name="عدة شاي وقهوة للرحلات" data-price="185" data-featured="9">
+            <div class="product-image">
+              <img src="images/camping-coffee-set.jpg" alt="تحضير القهوة بأدوات الرحلات" loading="lazy">
+              <button class="favorite" aria-label="أضف عدة الشاي للمفضلة" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.5 8.8c0 4.2-8.5 10-8.5 10s-8.5-5.8-8.5-10a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2Z"/></svg></button>
+            </div>
+            <div class="product-info"><span class="product-category">الطبخ والقهوة</span><h3>عدة شاي وقهوة متكاملة لجمعة الأصحاب</h3><div class="rating">★★★★☆ <span>(٨ تقييمات)</span></div><div class="product-bottom"><span class="price">QAR 185</span><button class="add-button" data-product="عدة شاي وقهوة للرحلات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.5L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>أضف للسلة</button></div></div>
+          </article>
+
+          <article class="product-card" data-category="lighting" data-name="مصباح تخييم قابل للشحن" data-price="115" data-featured="10">
+            <div class="product-image">
+              <img src="images/streamlight-lantern.jpg" alt="مصباح تخييم LED محمول وقابل للشحن" loading="lazy">
+              <button class="favorite" aria-label="أضف المصباح القابل للشحن للمفضلة" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.5 8.8c0 4.2-8.5 10-8.5 10s-8.5-5.8-8.5-10a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2Z"/></svg></button>
+            </div>
+            <div class="product-info"><span class="product-category">الإضاءة والطاقة</span><h3>مصباح تخييم عملي قابل للشحن</h3><div class="rating">★★★★☆ <span>(٤ تقييمات)</span></div><div class="product-bottom"><span class="price">QAR 115</span><button class="add-button" data-product="مصباح تخييم قابل للشحن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.5L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>أضف للسلة</button></div></div>
+          </article>
+
+          <article class="product-card" data-category="accessories" data-name="حقيبة ظهر للمشي والرحلات" data-price="210" data-featured="11">
+            <div class="product-image">
+              <img src="images/backpack.jpg" alt="حقيبة ظهر مجهزة لرحلة تخييم" loading="lazy">
+              <span class="badge">جديد</span>
+              <button class="favorite" aria-label="أضف حقيبة الظهر للمفضلة" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.5 8.8c0 4.2-8.5 10-8.5 10s-8.5-5.8-8.5-10a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2Z"/></svg></button>
+            </div>
+            <div class="product-info"><span class="product-category">مستلزمات الرحلات</span><h3>حقيبة ظهر مريحة للمشي والرحلات الطويلة</h3><div class="rating">★★★★★ <span>(٣ تقييمات)</span></div><div class="product-bottom"><span class="price">QAR 210</span><button class="add-button" data-product="حقيبة ظهر للمشي والرحلات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.5L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>أضف للسلة</button></div></div>
+          </article>
+
+          <article class="product-card" data-category="tents" data-name="فرشة تخييم عازلة قابلة للطي" data-price="135" data-featured="12">
+            <div class="product-image">
+              <img src="images/sleeping-mat.jpg" alt="فرشة تخييم مثبتة على حقيبة ظهر" loading="lazy">
+              <button class="favorite" aria-label="أضف الفرشة للمفضلة" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.5 8.8c0 4.2-8.5 10-8.5 10s-8.5-5.8-8.5-10a4.5 4.5 0 0 1 8.5-2 4.5 4.5 0 0 1 8.5 2Z"/></svg></button>
+            </div>
+            <div class="product-info"><span class="product-category">الخيام والجلسات</span><h3>فرشة تخييم عازلة وسهلة الطي والتخزين</h3><div class="rating">★★★★☆ <span>(٦ تقييمات)</span></div><div class="product-bottom"><span class="price">QAR 135</span><button class="add-button" data-product="فرشة تخييم عازلة قابلة للطي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.5L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>أضف للسلة</button></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div><div class="footer-brand">كشتات</div><p>رفيق دربك للبر والرحلات في قطر.</p></div>
+      <div class="company-contact" aria-label="بيانات الشركة ووسائل التواصل">
+        <span>السجل التجاري: 259535</span>
+        <span>الجوال: <a href="https://wa.me/97450421325" target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب" dir="ltr">+974 5042 1325</a></span>
+        <span>البريد الإلكتروني: <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=bsheerabadi%40gmail.com" target="_blank" rel="noopener noreferrer" aria-label="إرسال بريد عبر Gmail" dir="ltr">bsheerabadi@gmail.com</a></span>
+      </div>
+      <span class="footer-note">© ٢٠٢٦ كشتات. جميع الحقوق محفوظة.</span>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const grid = document.getElementById("productGrid");
+      const cards = Array.from(grid.querySelectorAll(".product-card"));
+      const searchInput = document.getElementById("searchInput");
+      const sortSelect = document.getElementById("sortSelect");
+      const limitSelect = document.getElementById("limitSelect");
+      const productCount = document.getElementById("productCount");
+      const cartCount = document.getElementById("cartCount");
+      const toast = document.getElementById("toast");
+      const sidebar = document.getElementById("sidebar");
+      let activeCategory = "all";
+      let favoritesOnly = false;
+      let cartTotal = 0;
+      let toastTimer;
+
+      function notify(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2400);
+      }
+
+      function filterProducts() {
+        const query = searchInput.value.trim().toLocaleLowerCase("ar");
+        let visible = cards.filter((card) => {
+          const matchesCategory = activeCategory === "all" ||
+            (activeCategory === "sale"
+              ? card.querySelector(".badge.sale") !== null
+              : card.dataset.category === activeCategory);
+          const matchesSearch = card.dataset.name.toLocaleLowerCase("ar").includes(query) ||
+            card.querySelector(".product-category").textContent.toLocaleLowerCase("ar").includes(query);
+          const matchesFavorites = !favoritesOnly ||
+            card.querySelector(".favorite").getAttribute("aria-pressed") === "true";
+          return matchesCategory && matchesSearch && matchesFavorites;
+        });
+
+        const sort = sortSelect.value;
+        visible.sort((a, b) => {
+          if (sort === "price-low") return Number(a.dataset.price) - Number(b.dataset.price);
+          if (sort === "price-high") return Number(b.dataset.price) - Number(a.dataset.price);
+          if (sort === "name") return a.dataset.name.localeCompare(b.dataset.name, "ar");
+          return Number(a.dataset.featured) - Number(b.dataset.featured);
+        });
+
+        const limit = limitSelect.value === "all" ? visible.length : Number(limitSelect.value);
+        cards.forEach((card) => { card.hidden = true; });
+        visible.slice(0, limit).forEach((card) => {
+          card.hidden = false;
+          grid.appendChild(card);
+        });
+
+        const shown = Math.min(visible.length, limit);
+        productCount.textContent = `${shown.toLocaleString("ar")} ${shown === 1 ? "منتج" : "منتجات"}`;
+        let empty = grid.querySelector(".empty-state");
+        if (visible.length === 0) {
+          if (!empty) {
+            empty = document.createElement("div");
+            empty.className = "empty-state";
+            grid.appendChild(empty);
+          }
+          empty.textContent = favoritesOnly
+            ? "ما أضفت منتجات للمفضلة بعد."
+            : "ما لقينا منتجات تطابق بحثك. جرّب كلمة ثانية.";
+        } else if (empty) {
+          empty.remove();
+        }
+      }
+
+      function selectCategory(category) {
+        activeCategory = category;
+        favoritesOnly = false;
+        document.querySelectorAll(".nav [data-category], .category-list [data-category]").forEach((item) => {
+          const selected = item.dataset.category === category;
+          item.classList.toggle("selected", selected);
+          if (item.matches(".nav a")) item.classList.toggle("active", selected);
+        });
+        filterProducts();
+      }
+
+      document.querySelectorAll(".nav [data-category], .category-list [data-category]").forEach((item) => {
+        item.addEventListener("click", (event) => {
+          event.preventDefault();
+          selectCategory(item.dataset.category);
+          sidebar.classList.remove("open");
+          document.getElementById("filterToggle").setAttribute("aria-expanded", "false");
+        });
+      });
+
+      searchInput.addEventListener("input", filterProducts);
+      sortSelect.addEventListener("change", filterProducts);
+      limitSelect.addEventListener("change", filterProducts);
+
+      grid.addEventListener("click", (event) => {
+        const favorite = event.target.closest(".favorite");
+        if (favorite) {
+          const isFavorite = favorite.getAttribute("aria-pressed") !== "true";
+          favorite.setAttribute("aria-pressed", String(isFavorite));
+          notify(isFavorite ? "أُضيف المنتج إلى المفضلة" : "أُزيل المنتج من المفضلة");
+          if (favoritesOnly) filterProducts();
+          return;
+        }
+
+        const addButton = event.target.closest(".add-button");
+        if (addButton) {
+          cartTotal += 1;
+          cartCount.textContent = cartTotal.toLocaleString("ar");
+          notify(`أُضيف ${addButton.dataset.product} إلى السلة`);
+        }
+      });
+
+      document.getElementById("favoritesButton").addEventListener("click", () => {
+        favoritesOnly = true;
+        activeCategory = "all";
+        document.querySelectorAll(".category-list button, .nav a").forEach((item) => {
+          item.classList.toggle("selected", item.dataset.category === "all");
+          item.classList.toggle("active", item.dataset.category === "all");
+        });
+        filterProducts();
+        document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+      });
+
+      document.getElementById("cartButton").addEventListener("click", () => {
+        notify(cartTotal ? `في سلتك ${cartTotal.toLocaleString("ar")} من المنتجات` : "سلتك فاضية حاليًا — اختر اللي يعجبك");
+      });
+      document.getElementById("accountButton").addEventListener("click", () => {
+        notify("خدمة الحسابات ستكون متاحة قريبًا");
+      });
+
+      document.getElementById("filterToggle").addEventListener("click", (event) => {
+        const isOpen = sidebar.classList.toggle("open");
+        event.currentTarget.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      const gridView = document.getElementById("gridView");
+      const listView = document.getElementById("listView");
+      gridView.addEventListener("click", () => {
+        grid.classList.remove("list");
+        gridView.classList.add("active");
+        listView.classList.remove("active");
+      });
+      listView.addEventListener("click", () => {
+        grid.classList.add("list");
+        listView.classList.add("active");
+        gridView.classList.remove("active");
+      });
+
+      filterProducts();
+    })();
+  </script>
+</body>
+</html>
